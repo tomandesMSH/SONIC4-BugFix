@@ -277,3 +277,27 @@ static int __cdecl OnCheckHoming(Player* p) {
     return CallEax(gB->homing, p);
 }
 
+static void* gInputOrig;
+static __declspec(naked) void WalkThunk() { __asm { push esi
+    call OnWalk
+    add esp, 4
+    ret } }
+static __declspec(naked) void AirThunk() { __asm { push esi
+    call OnAir
+    add esp, 4
+    ret } }
+static __declspec(naked) void SpinThunk() { __asm { push esi
+    call OnSpin
+    add esp, 4
+    ret } }
+static __declspec(naked) void HomingThunk() { __asm { push eax
+    call OnCheckHoming
+    add esp, 4
+    ret } }
+static __declspec(naked) void InputThunk() { __asm { push eax
+    push eax
+    call OnInput
+    add esp, 4
+    pop eax
+    jmp gInputOrig } }
+
