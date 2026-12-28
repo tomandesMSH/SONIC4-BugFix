@@ -19,3 +19,8 @@ Všechno proběhlo 28. 12. 2026 na kopii hry v okně 1280x720.
 - Neznámé exe: mod nic nezapíše a důvod uvede v logu.
 - Soužití s AliceModLoaderem ze Sonic4_ModLoader v0.5.3.
 
+## Neověřeno
+
+- **Fullscreen:** na testovacím počítači zůstal bílý i bez modu, takže se overlay nedal posoudit.
+- `Sonic_xp.exe` v levelu, jen start a titulní obrazovka.
+- Super Sonic, bossové a dohrání celých levelů.
