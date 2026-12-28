@@ -33,3 +33,13 @@ se zkoušela robotem ve hře.
 | Mad Gear 1 | 20448 až 20790, bez dna | prošlo, 1 ze 17 pokusů s dashem | **neprošlo** | neprošlo, viz níže |
 | Mad Gear 2 | 17400 až 17680 | nebylo potřeba | prošlo za cenu zásahu | nezkoušeno |
 
+### Nejtěžší místa
+
+**Mad Gear 1, druhá parní tryska (x 20448).** U hrany střechy stojí nepřítel, který Sonica
+srazí do propasti. Air dash je potřeba stisknout až pozdě v pádu, při rychlosti zhruba
+5 px za snímek. Se slabým homingem robot neprošel, protože dashoval příliš brzy. Pozdní dash
+funguje stejně ve všech režimech, takže by měl pomoct i tam, ale vyzkoušené to není.
+
+**Splash Hill 3, závěr (x 15772).** Řada nepřátel leží přesně na dráze letu z pružiny.
+Bez homingu je potřeba dashovat ještě při stoupání.
+
