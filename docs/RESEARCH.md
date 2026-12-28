@@ -64,3 +64,12 @@ Pevná řádová čárka, 4096 = 1 pixel za snímek, 60 snímků za sekundu. Ř�
 | Brzdění ve vzduchu | 2048 | 0,5 |
 | Rychlost homingu | 61440 | 15,0 |
 
+## Proč se hra hýbe jinak než na Mega Drive
+
+- **Vzduch:** bez drženého směru ubírá 0,5 za snímek, takže Sonic z plné rychlosti
+  zastaví za 18 snímků. Na Mega Drive neubírá nic.
+- **Země:** jedna hodnota slouží pro tření i pro brzdění opačným směrem.
+- **Strop:** rychlost nad maximem se ořízne.
+- **Kutálení:** bez drženého směru se tření zdvojnásobí a svah působí stejně nahoru i dolů.
+- **Pád z hrany:** při skutálení se koule změní na běžný pád.
+
