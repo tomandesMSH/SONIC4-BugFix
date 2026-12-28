@@ -487,3 +487,19 @@ static void Install() {
     Log("%s rozpoznan, posun %08X, patch %s", gB->name, (unsigned)gDelta, ok ? "aktivni" : "SELHAL (cast zapisu neprosla)");
 }
 
+// -------------------------------------------------------------- dinput8 proxy
+
+extern "C" HRESULT WINAPI Proxy_DirectInput8Create(HINSTANCE inst, DWORD ver, REFIID iid, void** out, IUnknown* outer) {
+    typedef HRESULT(WINAPI* Fn)(HINSTANCE, DWORD, REFIID, void**, IUnknown*);
+    static Fn real;
+    if (!real) {
+        wchar_t path[MAX_PATH]; UINT n = GetSystemDirectoryW(path, MAX_PATH);
+        if (n && n < MAX_PATH - 16) {
+            wcscat_s(path, L"\\dinput8.dll");
+            if (HMODULE m = LoadLibraryW(path)) real = (Fn)GetProcAddress(m, "DirectInput8Create");
+        }
+        if (!real) return E_FAIL;
+    }
+    return real(inst, ver, iid, out, outer);
+}
+
