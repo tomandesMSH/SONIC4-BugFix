@@ -42,3 +42,25 @@ Jen v `Sonic_vis.exe` a jen pro orientaci, mod je nepoužívá: posun objektu se
 a gravitací `4B4E80`, začátek skoku `4ECA80`, začátek homingu `4EC950`, začátek air dashe
 `4EC740`, let homingu `4EA880`, nastavení parametrů `4F1BE0`, ukazatel na hráče `64FB04`.
 
+## Hodnoty
+
+Pevná řádová čárka, 4096 = 1 pixel za snímek, 60 snímků za sekundu. Řádek 0, běžný Sonic:
+
+| Vlastnost | Hodnota | V pixelech |
+|---|---:|---:|
+| Zrychlení na zemi | 145 | 0,035 |
+| Maximum běhu | 36864 | 9,0 |
+| Tření i brzdění na zemi | 1024 | 0,25 |
+| Maximum kutálení | 40960 | 10,0 |
+| Tření při kutálení | 128 | 0,031 |
+| Svah při běhu | 192 | 0,047 |
+| Maximum ze svahu | 53248 | 13,0 |
+| Svah při kutálení | 640 | 0,156 |
+| Síla skoku | 23130 | 5,647 |
+| Gravitace | 680 | 0,166 |
+| Maximum pádu | 61440 | 15,0 |
+| Zrychlení ve vzduchu | 256 | 0,0625 |
+| Maximum ve vzduchu | 36864 | 9,0 |
+| Brzdění ve vzduchu | 2048 | 0,5 |
+| Rychlost homingu | 61440 | 15,0 |
+
