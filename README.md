@@ -30,3 +30,11 @@ Odinstalace: oba soubory smaž, případně i `S4PhysicsFix.log`.
 
 Klávesy i všechny hodnoty se mění v `S4PhysicsFix.ini`, popis je přímo v něm.
 
+## Podporované verze
+
+Mod zná obě exe ze Steamu, `Sonic_vis.exe` i `Sonic_xp.exe`. Verzi pozná podle SHA-256
+a před zápisem ještě zkontroluje obsah paměti. **Na neznámé verzi nic nezmění** a zapíše to
+do `S4PhysicsFix.log`.
+
+Funguje spolu se [Sonic4_ModLoader](https://github.com/OSA413/Sonic4_ModLoader) v0.5.3.
+
