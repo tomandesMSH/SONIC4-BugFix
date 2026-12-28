@@ -21,3 +21,12 @@ Každá úprava má v configu vlastní vypínač.
 
 Odinstalace: oba soubory smaž, případně i `S4PhysicsFix.log`.
 
+## Ovládání
+
+| Klávesa | Funkce |
+|---|---|
+| F8 | overlay s rychlostí a stavem |
+| F9 | znovu načte `S4PhysicsFix.ini` |
+
+Klávesy i všechny hodnoty se mění v `S4PhysicsFix.ini`, popis je přímo v něm.
+
