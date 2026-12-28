@@ -89,3 +89,10 @@ stejné hodnoty. Řádky 5 a 6, důlní vozík, se liší. Kód z dekompilace v 
 | Hodnoty v tabulce | jistá, přečtené z exe i z paměti |
 | Dosah homingu 192 px a zorný úhel asi 80° | střední, z verze WP7 |
 
+## Sonic4_ModLoader
+
+Vyzkoušeno s verzí v0.5.3 (přibalený AliceModLoader jako `d3d9.dll`): obě DLL se načetly,
+patch, overlay i hraní fungovaly. Zkoušelo se s jeho výchozím nastavením, bez dalších modů.
+
+AliceModLoader u Episode 1 nenačítá DLL mody, v jeho kódu je pro ni `skipCodeModules = true`.
+Mod se proto načítá sám jako `dinput8.dll`. Hra z této knihovny používá jedinou funkci.
