@@ -150,3 +150,31 @@ static void LoadConfig() {
         c.inertia, c.rolling, c.runSlope, c.rollFall, c.homing, c.airDash);
 }
 
+// ------------------------------------------------- calls with game conventions
+
+static void CallEsi(uint32_t va, Player* p) {
+    void* fn = At(va);
+    __asm { pushad
+            mov esi, p
+            call fn
+            popad }
+}
+static int CallEax(uint32_t va, Player* p) {
+    void* fn = At(va); int r;
+    __asm { pushad
+            mov eax, p
+            call fn
+            mov r, eax
+            popad }
+    return r;
+}
+static void ActionChange(Player* p, int act) {
+    void* fn = At(gB->actionChange);
+    __asm { pushad
+            push act
+            mov eax, p
+            call fn
+            add esp, 4
+            popad }
+}
+
