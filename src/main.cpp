@@ -320,3 +320,13 @@ struct Font : IUnknown {  // the start of ID3DXFont, in d3dx9core.h order
     virtual HRESULT __stdcall OnLostDevice() = 0;
     virtual HRESULT __stdcall OnResetDevice() = 0;
 };
+static Font* gFont;
+static DWORD gReloadTick;
+
+static const char* StateName(int s) {
+    static const char* n[] = { "stand","walk","turn","look up","look up","look up","crouch","crouch","crouch","brake",
+        "ROLL","spindash charge","spindash","stagger","stagger","stagger","fall","JUMP","push","HOMING","homing bounce",
+        "air dash","damage","death" };
+    return s >= 0 && s < (int)_countof(n) ? n[s] : "gimmick";
+}
+
