@@ -51,3 +51,14 @@ static char gDir[MAX_PATH];
 
 template <class T = void*> static T At(uint32_t va) { return (T)(va + gDelta); }
 
+static void Log(const char* fmt, ...) {
+    char path[MAX_PATH];
+    _snprintf_s(path, _TRUNCATE, "%sS4PhysicsFix.log", gDir);
+    static bool started;
+    FILE* f = nullptr;
+    if (fopen_s(&f, path, started ? "a" : "w") || !f) return;
+    started = true;
+    va_list a; va_start(a, fmt); vfprintf(f, fmt, a); va_end(a);
+    fputc('\n', f); fclose(f);
+}
+
