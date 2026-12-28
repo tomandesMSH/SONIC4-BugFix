@@ -110,3 +110,43 @@ static bool Write(void* dst, const void* src, size_t n) {
     return true;
 }
 
+static void LoadConfig() {
+    Config c{};
+    bool on = IniB("Mod", "Enabled", true);
+    c.inertia    = on && IniB("Inertia", "Enabled", true);
+    c.keepSpeed  = c.inertia && IniB("Inertia", "KeepSpeedAboveMax", true);
+    c.airDecel   = Fx(IniD("Inertia", "AirReleaseDecel", 0, 0, 4));
+    c.friction   = Fx(IniD("Inertia", "GroundFriction", 0.046875, 0, 4));
+    c.rolling    = on && IniB("Rolling", "Enabled", true);
+    c.rollFriction = Fx(IniD("Rolling", "Friction", 0.0234375, 0, 4));
+    c.rollBrake  = Fx(IniD("Rolling", "Brake", 0.125, 0, 4));
+    c.slopeDown  = Fx(IniD("Rolling", "SlopeDown", 0.3125, 0, 4));
+    c.slopeUp    = Fx(IniD("Rolling", "SlopeUp", 0.078125, 0, 4));
+    c.rollMax    = Fx(IniD("Rolling", "MaxSpeed", 15, 1, 15));
+    c.runSlope   = on && IniB("RunSlope", "Enabled", true);
+    c.slopeRun   = Fx(IniD("RunSlope", "Slope", 0.125, 0, 4));
+    c.rollFall   = on && IniB("RollOffLedge", "Enabled", true);
+    c.weakSpeed  = IniD("Homing", "WeakSpeed", 9, 1, 15);
+    c.weakRange  = IniD("Homing", "WeakRange", 96, 0, 192);
+    c.airDash    = !on || IniB("Homing", "AirDash", true);
+    c.overlay    = IniB("Overlay", "Visible", false);
+    c.keyOverlay = (int)IniD("Keys", "Overlay", VK_F8, 1, 254);
+    c.keyReload  = (int)IniD("Keys", "Reload", VK_F9, 1, 254);
+
+    char path[MAX_PATH], m[16];
+    _snprintf_s(path, _TRUNCATE, "%sS4PhysicsFix.ini", gDir);
+    GetPrivateProfileStringA("Homing", "Mode", "normal", m, sizeof m, path);
+    c.homing = HomingNormal;
+    if (on) {
+        if (!_stricmp(m, "weak")) c.homing = HomingWeak;
+        else if (!_stricmp(m, "off")) c.homing = HomingOff;
+        else if (_stricmp(m, "normal")) Log("config: neznamy [Homing] Mode=%s, pouzivam normal", m);
+    }
+    gC = c;
+
+    double speed = c.homing == HomingWeak ? c.weakSpeed * 4096.0 : 61440.0;
+    if (*At<double*>(gB->homingSpeed) != speed) Write(At(gB->homingSpeed), &speed, sizeof speed);
+    Log("config: inertia=%d rolling=%d runSlope=%d rollFall=%d homing=%d airDash=%d",
+        c.inertia, c.rolling, c.runSlope, c.rollFall, c.homing, c.airDash);
+}
+
