@@ -1,54 +1,54 @@
-# Průchodnost levelů
+# Can the levels be completed
 
-## Závěr
+## Conclusion
 
-- **S air dashem (`AirDash=1`) se nenašlo místo, které by bez homingu nešlo projít.**
-- **S `Mode=off` a zároveň `AirDash=0` se nepodařilo projít tři místa**, viz tabulka.
-  Dvě z nich jsou nad propastí bez dna.
-- S novou fyzikou a normálním homingem robot prošel všechny mezery, kde se tato kombinace
-  zkoušela. Přímé srovnání s původní fyzikou proběhlo v závěru Splash Hill 3, výsledek byl stejný.
+- **With the air dash (`AirDash=1`), no place was found that cannot be passed without homing.**
+- **With both `Mode=off` and `AirDash=0`, three places could not be passed**, see the table.
+  Two of them are over a bottomless pit.
+- With the new physics and normal homing, the robot passed every gap where this combination was
+  tried. A direct comparison with the original physics was made at the end of Splash Hill 3, with the same result.
 
-Levely nikdo nedohrál od začátku do konce. Místa se vybrala z dat levelů a ta podezřelá
-se zkoušela robotem ve hře.
+Nobody played the levels from start to finish. Places were picked from the level data, and the
+suspicious ones were tried in the game by a robot.
 
-## Postup
+## Method
 
-1. `tools/levels.py` přečetl všech 17 map a vypsal nepřátele, kteří visí nad hlubokým
-   propadem. Vyšlo 61 skupin.
-2. Podle mapy se vyřadila místa s pevným dnem nebo jinou cestou.
-3. Na zbylá místa se Sonic přenesl ve hře a robot je zkoušel s homingem i bez něj.
-   Před každým pokusem se level načetl znovu, aby nepřátelé nechyběli.
+1. `tools/levels.py` read all 17 maps and listed the enemies that hang over a deep
+   drop. This gave 61 groups.
+2. Places with solid ground or another route were ruled out using the map.
+3. Sonic was moved to the remaining places in the game and the robot tried them with and without homing.
+   The level was reloaded before each attempt so that no enemies were missing.
 
-## Vyzkoušeno ve hře
+## Tried in the game
 
-| Level | Místo (x) | Bez homingu, s air dashem | Bez homingu i air dashe | Slabý homing |
+| Level | Place (x) | No homing, with air dash | No homing, no air dash | Weak homing |
 |---|---|---|---|---|
-| Splash Hill 3 | 2578 až 3000 | prošlo | **neprošlo** | nezkoušeno |
-| Splash Hill 3 | 14800 až 15000 | pád na spodní cestu | pád na spodní cestu | nezkoušeno |
-| Splash Hill 3 | 15772 až 16320, bez dna | prošlo, 1 ze 6 časování | **neprošlo** | prošlo |
-| Casino Street 2 | 5450 až 5700 | prošlo | neprošlo, dole je spodní cesta | prošlo |
-| Casino Street 2 | 9990 až 10560 | prošlo | neprošlo, dole je spodní cesta | prošlo |
-| Casino Street 2 | 13570 až 13700 | nezkoušeno | prošlo | nezkoušeno |
-| Mad Gear 1 | 20001 až 20416, bez dna | dosáhlo na sloup a pokračovalo | nezkoušeno | prošlo na druhý pokus |
-| Mad Gear 1 | 20448 až 20790, bez dna | prošlo, 1 ze 17 pokusů s dashem | **neprošlo** | neprošlo, viz níže |
-| Mad Gear 2 | 17400 až 17680 | nebylo potřeba | prošlo za cenu zásahu | nezkoušeno |
+| Splash Hill 3 | 2578 to 3000 | passed | **failed** | not tried |
+| Splash Hill 3 | 14800 to 15000 | fell to the lower route | fell to the lower route | not tried |
+| Splash Hill 3 | 15772 to 16320, bottomless | passed, 1 of 6 timings | **failed** | passed |
+| Casino Street 2 | 5450 to 5700 | passed | failed, there is a lower route below | passed |
+| Casino Street 2 | 9990 to 10560 | passed | failed, there is a lower route below | passed |
+| Casino Street 2 | 13570 to 13700 | not tried | passed | not tried |
+| Mad Gear 1 | 20001 to 20416, bottomless | reached the pillar and went on | not tried | passed on the second attempt |
+| Mad Gear 1 | 20448 to 20790, bottomless | passed, 1 of 17 attempts with a dash | **failed** | failed, see below |
+| Mad Gear 2 | 17400 to 17680 | not needed | passed at the cost of a hit | not tried |
 
-### Nejtěžší místa
+### Hardest places
 
-**Mad Gear 1, druhá parní tryska (x 20448).** U hrany střechy stojí nepřítel, který Sonica
-srazí do propasti. Air dash je potřeba stisknout až pozdě v pádu, při rychlosti zhruba
-5 px za snímek. Se slabým homingem robot neprošel, protože dashoval příliš brzy. Pozdní dash
-funguje stejně ve všech režimech, takže by měl pomoct i tam, ale vyzkoušené to není.
+**Mad Gear 1, second steam jet (x 20448).** An enemy stands at the edge of the roof and knocks Sonic
+into the pit. The air dash has to be pressed late in the fall, at a speed of roughly
+5 px per frame. With weak homing the robot failed because it dashed too early. A late dash
+works the same in all modes, so it should help there too, but that has not been tried.
 
-**Splash Hill 3, závěr (x 15772).** Řada nepřátel leží přesně na dráze letu z pružiny.
-Bez homingu je potřeba dashovat ještě při stoupání.
+**Splash Hill 3, ending (x 15772).** A row of enemies lies exactly on the flight path from the spring.
+Without homing you need to dash while still rising.
 
-## Jen podle dat
+## From the data only
 
-- **Splash Hill 1 a 2, Casino Street 1 a 3, Lost Labyrinth 1 až 3:** pod podezřelými místy
-  je dno, plošina, lano nebo pružina. Ve hře se nezkoušely.
-- **Zbylá místa ve Splash Hill 3, Casino Street 2, Mad Gear 1 a 2:** podle mapy mají dno,
-  lano, pružinu, trysku nebo plošinu. Ve hře se nezkoušela.
-- **Mad Gear 3, všichni bossové a E.G.G. Station:** žádná skupina nepřátel nad propastí.
-  Souboje s bossy bez homingu se nezkoušely.
-- **Speciální levely a důlní vozík:** mod jejich fyziku nemění.
+- **Splash Hill 1 and 2, Casino Street 1 and 3, Lost Labyrinth 1 to 3:** there is ground, a platform,
+  a rope or a spring below the suspicious places. They were not tried in the game.
+- **Remaining places in Splash Hill 3, Casino Street 2, Mad Gear 1 and 2:** according to the map they have
+  ground, a rope, a spring, a jet or a platform. They were not tried in the game.
+- **Mad Gear 3, all bosses and E.G.G. Station:** no group of enemies over a pit.
+  Boss fights without homing were not tried.
+- **Special stages and the mine cart:** the mod does not change their physics.

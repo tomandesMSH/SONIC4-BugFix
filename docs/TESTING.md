@@ -1,26 +1,26 @@
-# Testy
+# Tests
 
-Všechno proběhlo 28. 12. 2026 na kopii hry v okně 1280x720.
+Everything was done on 28 December 2026 on a copy of the game in a 1280x720 window.
 
-## Ověřeno ve hře
+## Verified in the game
 
-| Test | Mod vypnutý | Mod zapnutý |
+| Test | Mod off | Mod on |
 |---|---|---|
-| Rychlost 5 ve skoku, puštěný směr | 0 asi za 0,2 s | beze ztráty |
-| Rychlost 5 na zemi, puštěný směr | 0 asi za 0,35 s | po 0,56 s ještě 3,4 |
-| Dráha po puštění ve vzduchu | 22 px | 250 px |
-| Kutálení ze svahu ve Splash Hill 1 | 2,7 na 3,7 | 3,0 na 8,9 a průjezd smyčkou |
-| Pád z kutálení | běžný pád | zůstane v kouli |
+| Speed 5 in a jump, direction released | 0 after about 0.2 s | no loss |
+| Speed 5 on the ground, direction released | 0 after about 0.35 s | still 3.4 after 0.56 s |
+| Distance after release in the air | 22 px | 250 px |
+| Rolling downhill in Splash Hill 1 | 2.7 to 3.7 | 3.0 to 8.9 and through the loop |
+| Falling out of a roll | normal fall | stays in a ball |
 
-- Homing: normální letí 15 px za snímek, slabý 9, vypnutý cíl nikdy nezaměří.
-- Řetěz pěti nepřátel ve Splash Hill 3 projde s modem stejně jako bez něj.
-- F9 načte config a každý přepínač se projeví samostatně. F8 přepíná overlay.
-- `Enabled=0` vrátí původní zpomalování na zemi i ve vzduchu.
-- Neznámé exe: mod nic nezapíše a důvod uvede v logu.
-- Soužití s AliceModLoaderem ze Sonic4_ModLoader v0.5.3.
+- Homing: normal flies at 15 px per frame, weak at 9, off never locks on to a target.
+- The chain of five enemies in Splash Hill 3 can be passed with the mod just as without it.
+- F9 reloads the config and each switch takes effect on its own. F8 toggles the overlay.
+- `Enabled=0` restores the original deceleration on the ground and in the air.
+- Unknown exe: the mod writes nothing to the game and gives the reason in the log.
+- Runs alongside AliceModLoader from Sonic4_ModLoader v0.5.3.
 
-## Neověřeno
+## Not verified
 
-- **Fullscreen:** na testovacím počítači zůstal bílý i bez modu, takže se overlay nedal posoudit.
-- `Sonic_xp.exe` v levelu, jen start a titulní obrazovka.
-- Super Sonic, bossové a dohrání celých levelů.
+- **Fullscreen:** it stayed white on the test computer even without the mod, so the overlay could not be judged.
+- `Sonic_xp.exe` in a level, only startup and the title screen.
+- Super Sonic, bosses and playing whole levels to the end.

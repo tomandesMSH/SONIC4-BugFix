@@ -96,7 +96,7 @@ static double IniD(const char* s, const char* k, double def, double lo, double h
     GetPrivateProfileStringA(s, k, "", buf, sizeof buf, path);
     char* end; double v = strtod(buf, &end);
     if (end == buf) return def;
-    if (!(v >= lo && v <= hi)) { Log("config: [%s] %s=%s mimo rozsah, pouzivam %g", s, k, buf, def); return def; }
+    if (!(v >= lo && v <= hi)) { Log("config: [%s] %s=%s out of range, using %g", s, k, buf, def); return def; }
     return v;
 }
 static bool IniB(const char* s, const char* k, bool def) { return IniD(s, k, def, 0, 1) != 0; }
@@ -140,7 +140,7 @@ static void LoadConfig() {
     if (on) {
         if (!_stricmp(m, "weak")) c.homing = HomingWeak;
         else if (!_stricmp(m, "off")) c.homing = HomingOff;
-        else if (_stricmp(m, "normal")) Log("config: neznamy [Homing] Mode=%s, pouzivam normal", m);
+        else if (_stricmp(m, "normal")) Log("config: unknown [Homing] Mode=%s, using normal", m);
     }
     gC = c;
 
@@ -350,7 +350,7 @@ static void Frame(IDirect3DDevice9* d) {
         HMODULE m = GetModuleHandleA("d3dx9_41.dll");
         Create c = m ? (Create)GetProcAddress(m, "D3DXCreateFontA") : nullptr;
         if (!c || FAILED(c(d, 20, 0, FW_BOLD, 1, FALSE, DEFAULT_CHARSET, 0, ANTIALIASED_QUALITY, 0, "Consolas", &gFont))) {
-            Log("overlay: font nejde vytvorit"); gFont = nullptr; return;
+            Log("overlay: cannot create font"); gFont = nullptr; return;
         }
     }
     char t[400]; int n = 0;
@@ -447,7 +447,7 @@ static bool Sha256File(const wchar_t* path, uint8_t out[32]) {
 static bool SiteOk(uint32_t site, uint8_t op, uint32_t target) {
     uint8_t* s = At<uint8_t*>(site);
     if (*s == op && s + 5 + *(int32_t*)(s + 1) == At<uint8_t*>(target)) return true;
-    Log("kontrola: na %08X neni ocekavany kod (jiny mod?)", site);
+    Log("check: unexpected code at %08X (another mod?)", site);
     return false;
 }
 static bool Redirect(uint32_t site, void* to) {
@@ -459,11 +459,11 @@ static bool Redirect(uint32_t site, void* to) {
 static void Install() {
     wchar_t exe[MAX_PATH]; GetModuleFileNameW(nullptr, exe, MAX_PATH);
     uint8_t sha[32];
-    if (!Sha256File(exe, sha)) { Log("exe nejde precist, nic nemenim"); return; }
+    if (!Sha256File(exe, sha)) { Log("cannot read the exe, changing nothing"); return; }
     for (const Build& b : kBuilds) if (!memcmp(b.sha, sha, 32)) gB = &b;
     if (!gB) {
         char hex[65]; for (int i = 0; i < 32; i++) sprintf_s(hex + i * 2, 3, "%02X", sha[i]);
-        Log("neznama verze hry, nic nemenim. SHA-256 %s", hex); return;
+        Log("unknown game version, changing nothing. SHA-256 %s", hex); return;
     }
     gDelta = (uintptr_t)GetModuleHandleW(nullptr) - 0x400000;
 
@@ -474,7 +474,7 @@ static void Install() {
     for (uint32_t s : gB->fallSlot) ok &= *At<void**>(s) == At(gB->fall);
     const int32_t* t = At<const int32_t*>(gB->params);
     ok &= *At<double*>(gB->homingSpeed) == 61440.0 && t[0] == 145 && t[1] == 36864 && t[10] == 192 && t[11] == 53248;
-    if (!ok) { Log("pamet hry neodpovida, nic nemenim"); gB = nullptr; return; }
+    if (!ok) { Log("game memory does not match, changing nothing"); gB = nullptr; return; }
 
     LoadConfig();
     gInputOrig = At(gB->input);
@@ -484,7 +484,7 @@ static void Install() {
        & Redirect(gB->inputJmp, (void*)&InputThunk) & Redirect(gB->presentCall, (void*)&OnPresent)
        & Write(At(gB->fallSlot[0]), &fall, 4) & Write(At(gB->fallSlot[1]), &fall, 4);
 
-    Log("%s rozpoznan, posun %08X, patch %s", gB->name, (unsigned)gDelta, ok ? "aktivni" : "SELHAL (cast zapisu neprosla)");
+    Log("%s recognized, slide %08X, patch %s", gB->name, (unsigned)gDelta, ok ? "active" : "FAILED (some writes did not go through)");
 }
 
 // -------------------------------------------------------------- dinput8 proxy

@@ -1,59 +1,59 @@
 # Sonic 4 Physics Fix
 
-Mod pro **Sonic the Hedgehog 4: Episode I** (Steam, PC), který přibližuje pohyb hrám
-z Mega Drive. Upravuje jen paměť běžící hry, její soubory nemění.
+A mod for **Sonic the Hedgehog 4: Episode I** (Steam, PC) that brings the movement closer to
+the Mega Drive games. It only changes the memory of the running game, never its files.
 
-## Co mění
+## What it changes
 
-- **Setrvačnost:** Sonic po puštění směru nezastaví hned, hlavně ve vzduchu.
-- **Kutálení:** ze svahu nabírá rychlost.
-- **Běh z kopce:** svah zrychluje víc než v původní hře.
-- **Koule z rampy:** když se skutálí z hrany, zůstane v kouli.
-- **Homing attack:** normální, slabší, nebo vypnutý. Air dash jde vypnout zvlášť.
+- **Inertia:** Sonic no longer stops right away when you release the direction, especially in the air.
+- **Rolling:** gains speed downhill.
+- **Running downhill:** slopes speed you up more than in the original game.
+- **Rolling off ramps:** Sonic stays in a ball when he rolls off an edge.
+- **Homing attack:** normal, weaker, or off. The air dash can be turned off separately.
 
-Každá úprava má v configu vlastní vypínač.
+Each change has its own switch in the config.
 
-## Instalace
+## Installation
 
-1. Stáhni zip z [Releases](https://github.com/tomandesMSH/SONIC4-BugFix/releases).
-2. Zkopíruj `dinput8.dll` a `S4PhysicsFix.ini` do složky hry vedle `Sonic_vis.exe`.
-3. Spusť hru.
+1. Download the zip from [Releases](https://github.com/tomandesMSH/SONIC4-BugFix/releases).
+2. Copy `dinput8.dll` and `S4PhysicsFix.ini` into the game folder, next to `Sonic_vis.exe`.
+3. Start the game.
 
-Odinstalace: oba soubory smaž, případně i `S4PhysicsFix.log`.
+To uninstall, delete both files, and `S4PhysicsFix.log` if it is there.
 
-## Ovládání
+## Controls
 
-| Klávesa | Funkce |
+| Key | Function |
 |---|---|
-| F8 | overlay s rychlostí a stavem |
-| F9 | znovu načte `S4PhysicsFix.ini` |
+| F8 | overlay with speed and state |
+| F9 | reloads `S4PhysicsFix.ini` |
 
-Klávesy i všechny hodnoty se mění v `S4PhysicsFix.ini`, popis je přímo v něm.
+The keys and all values can be changed in `S4PhysicsFix.ini`, which describes each of them.
 
-## Podporované verze
+## Supported versions
 
-Mod zná obě exe ze Steamu, `Sonic_vis.exe` i `Sonic_xp.exe`. Verzi pozná podle SHA-256
-a před zápisem ještě zkontroluje obsah paměti. **Na neznámé verzi nic nezmění** a zapíše to
-do `S4PhysicsFix.log`.
+The mod knows both Steam executables, `Sonic_vis.exe` and `Sonic_xp.exe`. It identifies the version
+by SHA-256 and also checks the memory contents before writing. **On an unknown version it changes
+nothing** and says so in `S4PhysicsFix.log`.
 
-Funguje spolu se [Sonic4_ModLoader](https://github.com/OSA413/Sonic4_ModLoader) v0.5.3.
+Works together with [Sonic4_ModLoader](https://github.com/OSA413/Sonic4_ModLoader) v0.5.3.
 
-## Známá omezení
+## Known limitations
 
-- S `Mode=off` a zároveň `AirDash=0` se některá místa nepodařilo projít, viz
+- With both `Mode=off` and `AirDash=0`, some places could not be passed, see
   [docs/LEVELS.md](docs/LEVELS.md).
-- Speciální levely a jízdu v důlním vozíku mod nemění.
-- Overlay ve fullscreenu, Super Sonic a souboje s bossy nejsou vyzkoušené.
-- `Sonic_xp.exe` je vyzkoušený jen po titulní obrazovku.
+- The mod does not change special stages or the mine cart ride.
+- The overlay in fullscreen, Super Sonic and boss fights are untested.
+- `Sonic_xp.exe` has only been tested up to the title screen.
 
-## Sestavení
+## Building
 
-Je potřeba Visual Studio s nástroji C++ pro x86. Spusť `build.cmd`, výsledek bude v `build\`.
+You need Visual Studio with the C++ tools for x86. Run `build.cmd`, the result is in `build\`.
 
-## Dokumentace
+## Documentation
 
-- [docs/RESEARCH.md](docs/RESEARCH.md): adresy, hodnoty a jistota
-- [docs/LEVELS.md](docs/LEVELS.md): průchodnost levelů
-- [docs/TESTING.md](docs/TESTING.md): co se ověřilo a co ne
+- [docs/RESEARCH.md](docs/RESEARCH.md): addresses, values and confidence
+- [docs/LEVELS.md](docs/LEVELS.md): whether the levels can be completed
+- [docs/TESTING.md](docs/TESTING.md): what has and has not been verified
 
-Repo neobsahuje žádné soubory hry. Mod vznikl s pomocí AI.
+This repo contains no game files. The mod was made with the help of AI.

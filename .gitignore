@@ -1,4 +1,4 @@
-# Soubory hry a výstupy analýzy do repa nepatří
+# Game files and analysis output do not belong in this repo
 *.exe
 *.dll
 *.amb
