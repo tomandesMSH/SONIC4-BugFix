@@ -43,3 +43,12 @@ funguje stejně ve všech režimech, takže by měl pomoct i tam, ale vyzkoušen
 **Splash Hill 3, závěr (x 15772).** Řada nepřátel leží přesně na dráze letu z pružiny.
 Bez homingu je potřeba dashovat ještě při stoupání.
 
+## Jen podle dat
+
+- **Splash Hill 1 a 2, Casino Street 1 a 3, Lost Labyrinth 1 až 3:** pod podezřelými místy
+  je dno, plošina, lano nebo pružina. Ve hře se nezkoušely.
+- **Zbylá místa ve Splash Hill 3, Casino Street 2, Mad Gear 1 a 2:** podle mapy mají dno,
+  lano, pružinu, trysku nebo plošinu. Ve hře se nezkoušela.
+- **Mad Gear 3, všichni bossové a E.G.G. Station:** žádná skupina nepřátel nad propastí.
+  Souboje s bossy bez homingu se nezkoušely.
+- **Speciální levely a důlní vozík:** mod jejich fyziku nemění.
