@@ -456,3 +456,34 @@ static bool Redirect(uint32_t site, void* to) {
     return Write(s + 1, &rel, 4);
 }
 
+static void Install() {
+    wchar_t exe[MAX_PATH]; GetModuleFileNameW(nullptr, exe, MAX_PATH);
+    uint8_t sha[32];
+    if (!Sha256File(exe, sha)) { Log("exe nejde precist, nic nemenim"); return; }
+    for (const Build& b : kBuilds) if (!memcmp(b.sha, sha, 32)) gB = &b;
+    if (!gB) {
+        char hex[65]; for (int i = 0; i < 32; i++) sprintf_s(hex + i * 2, 3, "%02X", sha[i]);
+        Log("neznama verze hry, nic nemenim. SHA-256 %s", hex); return;
+    }
+    gDelta = (uintptr_t)GetModuleHandleW(nullptr) - 0x400000;
+
+    // Check every site first so that a mismatch leaves the game completely untouched.
+    bool ok = SiteOk(gB->walkCall, 0xE8, gB->walk) & SiteOk(gB->airCall, 0xE8, gB->air)
+            & SiteOk(gB->spinCall, 0xE8, gB->spin) & SiteOk(gB->homingCall, 0xE8, gB->homing)
+            & SiteOk(gB->inputJmp, 0xE9, gB->input) & SiteOk(gB->presentCall, 0xE8, gB->present);
+    for (uint32_t s : gB->fallSlot) ok &= *At<void**>(s) == At(gB->fall);
+    const int32_t* t = At<const int32_t*>(gB->params);
+    ok &= *At<double*>(gB->homingSpeed) == 61440.0 && t[0] == 145 && t[1] == 36864 && t[10] == 192 && t[11] == 53248;
+    if (!ok) { Log("pamet hry neodpovida, nic nemenim"); gB = nullptr; return; }
+
+    LoadConfig();
+    gInputOrig = At(gB->input);
+    void* fall = (void*)&OnInitFall;
+    ok = Redirect(gB->walkCall, (void*)&WalkThunk) & Redirect(gB->airCall, (void*)&AirThunk)
+       & Redirect(gB->spinCall, (void*)&SpinThunk) & Redirect(gB->homingCall, (void*)&HomingThunk)
+       & Redirect(gB->inputJmp, (void*)&InputThunk) & Redirect(gB->presentCall, (void*)&OnPresent)
+       & Write(At(gB->fallSlot[0]), &fall, 4) & Write(At(gB->fallSlot[1]), &fall, 4);
+
+    Log("%s rozpoznan, posun %08X, patch %s", gB->name, (unsigned)gDelta, ok ? "aktivni" : "SELHAL (cast zapisu neprosla)");
+}
+
