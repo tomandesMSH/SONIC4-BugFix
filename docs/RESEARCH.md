@@ -79,3 +79,13 @@ Jména a logika se porovnávaly s veřejnou dekompilací verze pro Windows Phone
 (`WanKerr/Sonic4Episode1`, commit `c28b534`). Řádky 0 až 4 tabulky mají v PC verzi bitově
 stejné hodnoty. Řádky 5 a 6, důlní vozík, se liší. Kód z dekompilace v repu není.
 
+## Jistota
+
+| Zjištění | Jistota |
+|---|---|
+| Exe není chráněné | jistá |
+| Adresy v `Sonic_vis.exe` | jistá, disassembly a běh hry |
+| Adresy v `Sonic_xp.exe` | vysoká, shoda kódu, hra se spustila a patch se zapnul, v levelu nezkoušeno |
+| Hodnoty v tabulce | jistá, přečtené z exe i z paměti |
+| Dosah homingu 192 px a zorný úhel asi 80° | střední, z verze WP7 |
+
