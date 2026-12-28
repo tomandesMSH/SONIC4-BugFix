@@ -444,3 +444,10 @@ static bool Sha256File(const wchar_t* path, uint8_t out[32]) {
     return true;
 }
 
+static bool SiteOk(uint32_t site, uint8_t op, uint32_t target) {
+    uint8_t* s = At<uint8_t*>(site);
+    if (*s == op && s + 5 + *(int32_t*)(s + 1) == At<uint8_t*>(target)) return true;
+    Log("kontrola: na %08X neni ocekavany kod (jiny mod?)", site);
+    return false;
+}
+static bool Redirect(uint32_t site, void* to) {
