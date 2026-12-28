@@ -301,3 +301,22 @@ static __declspec(naked) void InputThunk() { __asm { push eax
     pop eax
     jmp gInputOrig } }
 
+// ------------------------------------------------------------------- overlay
+
+struct Font : IUnknown {  // the start of ID3DXFont, in d3dx9core.h order
+    virtual HRESULT __stdcall GetDevice(void**) = 0;
+    virtual HRESULT __stdcall GetDescA(void*) = 0;
+    virtual HRESULT __stdcall GetDescW(void*) = 0;
+    virtual BOOL __stdcall GetTextMetricsA_(void*) = 0;
+    virtual BOOL __stdcall GetTextMetricsW_(void*) = 0;
+    virtual HDC __stdcall GetDC_() = 0;
+    virtual HRESULT __stdcall GetGlyphData(UINT, void**, RECT*, POINT*) = 0;
+    virtual HRESULT __stdcall PreloadCharacters(UINT, UINT) = 0;
+    virtual HRESULT __stdcall PreloadGlyphs(UINT, UINT) = 0;
+    virtual HRESULT __stdcall PreloadTextA(LPCSTR, INT) = 0;
+    virtual HRESULT __stdcall PreloadTextW(LPCWSTR, INT) = 0;
+    virtual INT __stdcall TextA_(void*, LPCSTR, INT, RECT*, DWORD, D3DCOLOR) = 0;
+    virtual INT __stdcall TextW_(void*, LPCWSTR, INT, RECT*, DWORD, D3DCOLOR) = 0;
+    virtual HRESULT __stdcall OnLostDevice() = 0;
+    virtual HRESULT __stdcall OnResetDevice() = 0;
+};
