@@ -101,3 +101,12 @@ static double IniD(const char* s, const char* k, double def, double lo, double h
 }
 static bool IniB(const char* s, const char* k, bool def) { return IniD(s, k, def, 0, 1) != 0; }
 
+static bool Write(void* dst, const void* src, size_t n) {
+    DWORD old;
+    if (!VirtualProtect(dst, n, PAGE_EXECUTE_READWRITE, &old)) return false;
+    memcpy(dst, src, n);
+    VirtualProtect(dst, n, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), dst, n);
+    return true;
+}
+
