@@ -16,3 +16,29 @@ a entropie sekcí je běžná. Nic se tedy neobcházelo.
 Obě jsou 32bitová s preferovanou adresou `0x400000` a zapnutým ASLR. Adresy níže se vztahují
 k preferované adrese, mod k nim za běhu přičítá skutečný posun.
 
+## Adresy
+
+Adresy pro `Sonic_vis.exe` jsou ověřené v disassembly. Pro `Sonic_xp.exe` byly nalezené
+přesnou shodou kódu po zamaskování adres.
+
+| Co | Sonic_vis | Sonic_xp |
+|---|---|---|
+| Tabulka parametrů, 7 řádků po `0x68` | `580DB0` | `580DA0` |
+| Rozcestník pohybu | `4EB7C0` | `4EB680` |
+| Pohyb na zemi, volání | `4E9370`, `4EB806` | `4E9230`, `4EB6C6` |
+| Pohyb ve vzduchu, volání | `4E8B80`, `4EB840` | `4E8A40`, `4EB700` |
+| Kutálení, volání | `4E8420`, `4EB89E` | `4E82E0`, `4EB75E` |
+| Zpracování vstupu, skok na něj | `4EBF80`, `4EC211` | `4EBE40`, `4EC0D1` |
+| Kontrola homingu, volání | `4E7250`, `4EC07E` | `4E7110`, `4EBF3E` |
+| Začátek pádu | `4EAD70` | `4EAC30` |
+| Odkazy na začátek pádu v tabulkách stavů | `580278`, `5803A0` | `580268`, `580390` |
+| Rychlost homingu (double 61440,0) | `594918` | `594908` |
+| Držení doprava, doleva | `4F18E0`, `4F1940` | `4F17B0`, `4F1810` |
+| Změna animace, zapnutí útoku | `4F2650`, `4F38B0` | `4F2520`, `4F3780` |
+| Zobrazení snímku, jeho jediné volání | `452A60`, `4AEBBB` | `452A60`, `4AEAFB` |
+| Ukazatel na `IDirect3DDevice9` | `5CFF3C` | `5CFF3C` |
+
+Jen v `Sonic_vis.exe` a jen pro orientaci, mod je nepoužívá: posun objektu se svahem
+a gravitací `4B4E80`, začátek skoku `4ECA80`, začátek homingu `4EC950`, začátek air dashe
+`4EC740`, let homingu `4EA880`, nastavení parametrů `4F1BE0`, ukazatel na hráče `64FB04`.
+
