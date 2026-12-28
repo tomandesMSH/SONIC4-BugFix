@@ -73,3 +73,9 @@ Pevná řádová čárka, 4096 = 1 pixel za snímek, 60 snímků za sekundu. Ř�
 - **Kutálení:** bez drženého směru se tření zdvojnásobí a svah působí stejně nahoru i dolů.
 - **Pád z hrany:** při skutálení se koule změní na běžný pád.
 
+## Reference
+
+Jména a logika se porovnávaly s veřejnou dekompilací verze pro Windows Phone 7
+(`WanKerr/Sonic4Episode1`, commit `c28b534`). Řádky 0 až 4 tabulky mají v PC verzi bitově
+stejné hodnoty. Řádky 5 a 6, důlní vozík, se liší. Kód z dekompilace v repu není.
+
