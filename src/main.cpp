@@ -258,3 +258,17 @@ static void __cdecl OnInitFall(Player* p) {
     CallEax(gB->setAtk, p);
 }
 
+// -------------------------------------------------------------------- homing
+
+static struct { int spdM, spdX, spdY, state; uint16_t dir; DWORD tick; } gSnap;
+
+static void __cdecl OnInput(Player* p) {
+    gSnap = { F(p, oSpdM), F(p, oSpdX), F(p, oSpdY), F(p, oState), F<uint16_t>(p, oDirZ), GetTickCount() };
+    Player*& t = F<Player*>(p, oTarget);
+    if (!t || F(p, oState) == stHoming) return;
+    if (gC.homing == HomingOff) t = nullptr;
+    else if (gC.homing == HomingWeak) {
+        double dx = (F(t, oPosX) - F(p, oPosX)) / 4096.0, dy = (F(t, oPosY) - F(p, oPosY)) / 4096.0;
+        if (dx * dx + dy * dy > gC.weakRange * gC.weakRange) t = nullptr;
+    }
+}
