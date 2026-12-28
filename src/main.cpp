@@ -90,3 +90,14 @@ struct Config {
 };
 static Config gC;
 
+static double IniD(const char* s, const char* k, double def, double lo, double hi) {
+    char path[MAX_PATH], buf[64];
+    _snprintf_s(path, _TRUNCATE, "%sS4PhysicsFix.ini", gDir);
+    GetPrivateProfileStringA(s, k, "", buf, sizeof buf, path);
+    char* end; double v = strtod(buf, &end);
+    if (end == buf) return def;
+    if (!(v >= lo && v <= hi)) { Log("config: [%s] %s=%s mimo rozsah, pouzivam %g", s, k, buf, def); return def; }
+    return v;
+}
+static bool IniB(const char* s, const char* k, bool def) { return IniD(s, k, def, 0, 1) != 0; }
+
