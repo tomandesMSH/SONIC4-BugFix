@@ -503,3 +503,12 @@ extern "C" HRESULT WINAPI Proxy_DirectInput8Create(HINSTANCE inst, DWORD ver, RE
     return real(inst, ver, iid, out, outer);
 }
 
+BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, void*) {
+    if (reason == DLL_PROCESS_ATTACH) {
+        DisableThreadLibraryCalls(inst);
+        GetModuleFileNameA(inst, gDir, MAX_PATH);
+        if (char* s = strrchr(gDir, '\\')) s[1] = 0;
+        Install();
+    }
+    return TRUE;
+}
