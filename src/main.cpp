@@ -250,3 +250,11 @@ static void __cdecl OnSpin(Player* p) {
     F(p, oSlopeMax) = max(gC.rollMax, Param(p)[11]);
 }
 
+static void __cdecl OnInitFall(Player* p) {
+    At<void(__cdecl*)(Player*)>(gB->fall)(p);
+    if (!gC.rollFall || F(p, oPrevState) != stSpin || F<uint32_t>(p, oFlag) & kPinball) return;
+    ActionChange(p, 39);                         // same ball action the jump uses
+    F(p, oDisp) |= 4;
+    CallEax(gB->setAtk, p);
+}
+
