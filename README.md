@@ -46,3 +46,7 @@ Funguje spolu se [Sonic4_ModLoader](https://github.com/OSA413/Sonic4_ModLoader) 
 - Overlay ve fullscreenu, Super Sonic a souboje s bossy nejsou vyzkoušené.
 - `Sonic_xp.exe` je vyzkoušený jen po titulní obrazovku.
 
+## Sestavení
+
+Je potřeba Visual Studio s nástroji C++ pro x86. Spusť `build.cmd`, výsledek bude v `build\`.
+
