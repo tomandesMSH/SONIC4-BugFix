@@ -367,3 +367,36 @@ static void Frame(IDirect3DDevice9* d) {
     }
     if (note) _snprintf_s(t + n, sizeof t - n, _TRUNCATE, "config reloaded");
 
+    // The game may leave another render target or viewport bound when it presents.
+    IDirect3DSurface9 *back = nullptr, *prev = nullptr;
+    D3DVIEWPORT9 vp;
+    HRESULT hb = d->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &back);
+    if (FAILED(hb)) return;
+    d->GetViewport(&vp);
+    d->GetRenderTarget(0, &prev);
+    bool other = prev != back;
+    if (other) d->SetRenderTarget(0, back);
+    D3DSURFACE_DESC bd; back->GetDesc(&bd);
+    D3DVIEWPORT9 full = { 0, 0, bd.Width, bd.Height, 0, 1 };
+    IDirect3DStateBlock9* saved = nullptr;
+    d->CreateStateBlock(D3DSBT_ALL, &saved);
+    d->SetViewport(&full);
+    // ID3DXFont leaves these alone, so the game's values would clip or hide the text.
+    d->SetRenderState(D3DRS_ZENABLE, D3DZB_FALSE);
+    d->SetRenderState(D3DRS_SCISSORTESTENABLE, FALSE);
+    HRESULT hs = d->BeginScene();
+    gFont->OnResetDevice();
+    RECT box = { 0, 0, 0, 0 };
+    gFont->TextA_(nullptr, t, -1, &box, DT_CALCRECT, 0);
+    D3DRECT panel = { 8, 114, 24 + box.right, 126 + box.bottom };
+    d->Clear(1, &panel, D3DCLEAR_TARGET, 0xFF101820, 1, 0);
+    RECT s = { 17, 121, 900, 500 }, r = { 16, 120, 900, 500 };
+    gFont->TextA_(nullptr, t, -1, &s, DT_NOCLIP, 0xFF000000);
+    gFont->TextA_(nullptr, t, -1, &r, DT_NOCLIP, 0xFFFFFFFF);
+    if (SUCCEEDED(hs)) d->EndScene();
+    gFont->OnLostDevice();  // hold nothing between frames, so the game can reset the device freely
+    if (saved) { saved->Apply(); saved->Release(); }
+    if (other) d->SetRenderTarget(0, prev);
+    d->SetViewport(&vp);
+    back->Release(); if (prev) prev->Release();
+}
