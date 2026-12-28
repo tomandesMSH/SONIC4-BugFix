@@ -78,3 +78,15 @@ enum {
 enum { stSpin = 10, stHoming = 19, stSpipe = 37 };
 static const uint32_t kPinball = 0x20000;
 
+// -------------------------------------------------------------------- config
+
+enum HomingMode { HomingNormal, HomingWeak, HomingOff };
+struct Config {
+    bool inertia, keepSpeed, rolling, runSlope, rollFall, airDash, overlay;
+    int airDecel, friction, rollFriction, rollBrake, slopeDown, slopeUp, rollMax, slopeRun;
+    double weakSpeed, weakRange;
+    HomingMode homing;
+    int keyOverlay, keyReload;
+};
+static Config gC;
+
