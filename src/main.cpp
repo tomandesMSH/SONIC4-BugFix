@@ -219,3 +219,17 @@ static void __cdecl OnWalk(Player* p) {
     }
 }
 
+static void __cdecl OnAir(Player* p) {
+    int before = F(p, oSpdX);
+    CallEsi(gB->air, p);
+    if (!gC.inertia || !Normal(p)) return;
+    bool right = CallEax(gB->keyRight, p) != 0, left = CallEax(gB->keyLeft, p) != 0;
+    int after = F(p, oSpdX);
+    if (!right && !left) {
+        int start = gC.keepSpeed ? before : max(-F(p, oAirMax), min(F(p, oAirMax), before));
+        F(p, oSpdX) = F(p, oNoDecel) ? start : Down(start, gC.airDecel);
+    } else if (gC.keepSpeed && abs(before) > F(p, oAirMax) && (before > 0 ? right : !right)) {
+        if (abs(after) < abs(before)) F(p, oSpdX) = before;
+    }
+}
+
