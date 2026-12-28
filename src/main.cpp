@@ -45,3 +45,9 @@ static const Build kBuilds[] = {
       0x4AEAFB,0x452A60, 0x5CFF3C },
 };
 
+static const Build* gB;
+static uintptr_t gDelta;      // ASLR slide
+static char gDir[MAX_PATH];
+
+template <class T = void*> static T At(uint32_t va) { return (T)(va + gDelta); }
+
