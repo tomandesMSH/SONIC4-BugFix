@@ -62,3 +62,19 @@ static void Log(const char* fmt, ...) {
     fputc('\n', f); fclose(f);
 }
 
+// -------------------------------------------------------------------- player
+
+// 4096 = 1 pixel per frame
+static int Fx(double v) { return (int)lround(v * 4096.0); }
+struct Player { uint8_t raw[0x18C0]; };
+template <class T = int> static T& F(Player* p, int off) { return *(T*)(p->raw + off); }
+
+enum {
+    oDirZ = 0x58, oDisp = 0x3C, oPosX = 0x68, oPosY = 0x6C, oSpdX = 0xB0, oSpdY = 0xB4, oSpdM = 0xE0,
+    oSlope = 0xE8, oSlopeMax = 0xEC, oChar = 0x1660, oState = 0x166C, oPrevState = 0x1670,
+    oFlag = 0x1678, oSpdMax = 0x16EC, oSpdDec = 0x16F0, oNoDecel = 0x16E4, oSpinDec = 0x1700,
+    oAirMax = 0x1728, oTarget = 0x17C0, oKeys = 0x18AC
+};
+enum { stSpin = 10, stHoming = 19, stSpipe = 37 };
+static const uint32_t kPinball = 0x20000;
+
