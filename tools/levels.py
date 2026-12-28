@@ -89,3 +89,16 @@ def chains(solid, events, names):
     return out
 
 
+def main():
+    names = event_names(sys.argv[2])
+    for zone, level in LEVELS:
+        solid, events = load(sys.argv[1], zone, level)
+        found = chains(solid, events, names)
+        print("%s: %d events, %d chains" % (level, len(events), len(found)))
+        for c in found:
+            print("   x %d-%d  y %d  %d x %s%s" % (c[0][0], c[-1][0], c[0][1], len(c), names[c[0][2]][3:],
+                                                  "  bottomless" if any(q[3] is None for q in c) else ""))
+
+
+if __name__ == "__main__":
+    main()
