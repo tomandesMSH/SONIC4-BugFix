@@ -25,3 +25,42 @@ def event_names(path):
             for m in re.finditer(r"new Del__\((\w+)\)|\bnull\b", body)]
 
 
+def load(game, zone, level):
+    """Return (solid 8 px cells, events) of one level."""
+    def read(name):
+        with open(os.path.join(game, "G_ZONE" + zone, "MAP", name), "rb") as f:
+            return amb(f.read())
+    files = {n.split("\\")[-1]: b for n, b in read("ZONE%s_MAP.AMB" % level)}
+    heights = {n.split(".")[-1]: b for n, b in read("ZONE%s_ATTR.AMB" % zone)}["DF"]
+
+    solid = None
+    for layer in "AB":
+        b = files["ZONE%s_ATTR_%s.MP" % (level, layer)]
+        w, h = struct.unpack_from("<HH", b)
+        if solid is None:
+            solid = [bytearray(w * 8) for _ in range(h * 8)]
+        for i in range(w * h):
+            v = struct.unpack_from("<H", b, 4 + 2 * i)[0]
+            block, rot, flip_h, flip_v = v & 4095, v >> 12 & 3, v >> 14 & 1, v >> 15
+            if not block:
+                continue
+            for cy in range(8):
+                for cx in range(8):
+                    x, y = 7 - cx if flip_h else cx, 7 - cy if flip_v else cy
+                    for _ in range(rot):
+                        x, y = y, 7 - x
+                    cell = 4 + block * 512 + (y * 8 + x) * 8
+                    if any(heights[cell:cell + 8]):
+                        solid[i // w * 8 + cy][i % w * 8 + cx] = 1
+
+    b = files["ZONE%s.EV" % level]
+    w, h = struct.unpack_from("<HH", b)
+    events = []
+    for i in range(w * h):
+        o = struct.unpack_from("<I", b, 4 + 4 * i)[0]
+        for r in range(struct.unpack_from("<H", b, o)[0]):
+            px, py, event = struct.unpack_from("<BBH", b, o + 2 + 12 * r)
+            events.append((i % w * 256 + px, i // w * 256 + py, event))
+    return solid, events
+
+
