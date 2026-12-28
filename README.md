@@ -50,3 +50,10 @@ Funguje spolu se [Sonic4_ModLoader](https://github.com/OSA413/Sonic4_ModLoader) 
 
 Je potřeba Visual Studio s nástroji C++ pro x86. Spusť `build.cmd`, výsledek bude v `build\`.
 
+## Dokumentace
+
+- [docs/RESEARCH.md](docs/RESEARCH.md): adresy, hodnoty a jistota
+- [docs/LEVELS.md](docs/LEVELS.md): průchodnost levelů
+- [docs/TESTING.md](docs/TESTING.md): co se ověřilo a co ne
+
+Repo neobsahuje žádné soubory hry. Mod vznikl s pomocí AI.
