@@ -400,3 +400,9 @@ static void Frame(IDirect3DDevice9* d) {
     d->SetViewport(&vp);
     back->Release(); if (prev) prev->Release();
 }
+
+static void __cdecl OnPresent() {
+    if (IDirect3DDevice9* d = *At<IDirect3DDevice9**>(gB->device)) Frame(d);
+    At<void(__cdecl*)()>(gB->present)();
+}
+
