@@ -13,3 +13,11 @@ z Mega Drive. Upravuje jen paměť běžící hry, její soubory nemění.
 
 Každá úprava má v configu vlastní vypínač.
 
+## Instalace
+
+1. Stáhni zip z [Releases](https://github.com/tomandesMSH/SONIC4-BugFix/releases).
+2. Zkopíruj `dinput8.dll` a `S4PhysicsFix.ini` do složky hry vedle `Sonic_vis.exe`.
+3. Spusť hru.
+
+Odinstalace: oba soubory smaž, případně i `S4PhysicsFix.log`.
+
