@@ -1,0 +1,22 @@
+# Soubory hry a výstupy analýzy do repa nepatří
+*.exe
+*.dll
+*.amb
+*.AMB
+*.csb
+*.CSB
+*.dat
+*.dmp
+*.i64
+*.idb
+*.gpr
+*.rep/
+
+# Build
+build/
+out/
+.vs/
+*.obj
+*.pdb
+__pycache__/
+*.zip
