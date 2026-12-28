@@ -38,3 +38,11 @@ do `S4PhysicsFix.log`.
 
 Funguje spolu se [Sonic4_ModLoader](https://github.com/OSA413/Sonic4_ModLoader) v0.5.3.
 
+## Známá omezení
+
+- S `Mode=off` a zároveň `AirDash=0` se některá místa nepodařilo projít, viz
+  [docs/LEVELS.md](docs/LEVELS.md).
+- Speciální levely a jízdu v důlním vozíku mod nemění.
+- Overlay ve fullscreenu, Super Sonic a souboje s bossy nejsou vyzkoušené.
+- `Sonic_xp.exe` je vyzkoušený jen po titulní obrazovku.
+
