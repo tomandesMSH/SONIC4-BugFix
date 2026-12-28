@@ -64,3 +64,28 @@ def load(game, zone, level):
     return solid, events
 
 
+def drop(solid, x, y):
+    """Distance to the ground below, None when there is none."""
+    col = min(len(solid[0]) - 1, x // 8)
+    return next((r * 8 - y for r in range(max(0, y // 8), len(solid)) if solid[r][col]), None)
+
+
+def chains(solid, events, names):
+    """Group enemies that hang over a deep drop."""
+    out = []
+    for x, y, event in sorted(events):
+        # Gabu is the fish that jumps out of the water, not a stepping stone.
+        if event >= 60 or not names[event].startswith("Ene") or names[event] == "EneGabu":
+            continue
+        d = drop(solid, x, y)
+        if d is not None and d <= DEEP:
+            continue
+        for c in out:
+            if any(abs(x - q[0]) <= 200 and abs(y - q[1]) <= 200 for q in c):
+                c.append((x, y, event, d))
+                break
+        else:
+            out.append([(x, y, event, d)])
+    return out
+
+
