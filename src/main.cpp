@@ -272,3 +272,8 @@ static void __cdecl OnInput(Player* p) {
         if (dx * dx + dy * dy > gC.weakRange * gC.weakRange) t = nullptr;
     }
 }
+static int __cdecl OnCheckHoming(Player* p) {
+    if (!gC.airDash && !F<Player*>(p, oTarget)) return 0;
+    return CallEax(gB->homing, p);
+}
+
