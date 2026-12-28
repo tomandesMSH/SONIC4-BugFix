@@ -342,3 +342,28 @@ static void Frame(IDirect3DDevice9* d) {
         if (Pressed(gC.keyReload, k1)) { bool o = gC.overlay; LoadConfig(); gC.overlay = o; gReloadTick = GetTickCount(); }
         if (Pressed(gC.keyOverlay, k2)) gC.overlay = !gC.overlay;
     }
+    bool note = gReloadTick && GetTickCount() - gReloadTick < 1500;
+    if (!gC.overlay && !note) return;
+    if (!gFont) {
+        static bool tried; if (tried) return; tried = true;
+        typedef HRESULT(__stdcall* Create)(void*, INT, UINT, UINT, UINT, BOOL, DWORD, DWORD, DWORD, DWORD, LPCSTR, Font**);
+        HMODULE m = GetModuleHandleA("d3dx9_41.dll");
+        Create c = m ? (Create)GetProcAddress(m, "D3DXCreateFontA") : nullptr;
+        if (!c || FAILED(c(d, 20, 0, FW_BOLD, 1, FALSE, DEFAULT_CHARSET, 0, ANTIALIASED_QUALITY, 0, "Consolas", &gFont))) {
+            Log("overlay: font nejde vytvorit"); gFont = nullptr; return;
+        }
+    }
+    char t[400]; int n = 0;
+    if (gC.overlay) {
+        static const char* hm[] = { "normal", "weak", "off" };
+        bool live = GetTickCount() - gSnap.tick < 250;
+        if (live) n = _snprintf_s(t, _TRUNCATE,
+            "ground %6.2f\nair x  %6.2f\nair y  %6.2f\nangle  %6.1f\nstate  %s (%d)\n",
+            gSnap.spdM / 4096.0, gSnap.spdX / 4096.0, gSnap.spdY / 4096.0,
+            (int16_t)gSnap.dir * 360.0 / 65536.0, StateName(gSnap.state), gSnap.state);
+        else n = _snprintf_s(t, _TRUNCATE, "player inactive\n");
+        n += _snprintf_s(t + n, sizeof t - n, _TRUNCATE, "inertia %d roll %d slope %d ball %d homing %s dash %d\n",
+            gC.inertia, gC.rolling, gC.runSlope, gC.rollFall, hm[gC.homing], gC.airDash);
+    }
+    if (note) _snprintf_s(t + n, sizeof t - n, _TRUNCATE, "config reloaded");
+
