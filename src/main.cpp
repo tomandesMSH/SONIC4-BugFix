@@ -451,3 +451,8 @@ static bool SiteOk(uint32_t site, uint8_t op, uint32_t target) {
     return false;
 }
 static bool Redirect(uint32_t site, void* to) {
+    uint8_t* s = At<uint8_t*>(site);
+    int32_t rel = (int32_t)((uint8_t*)to - (s + 5));
+    return Write(s + 1, &rel, 4);
+}
+
