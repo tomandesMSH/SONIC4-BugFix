@@ -11,3 +11,11 @@
 Levely nikdo nedohrál od začátku do konce. Místa se vybrala z dat levelů a ta podezřelá
 se zkoušela robotem ve hře.
 
+## Postup
+
+1. `tools/levels.py` přečetl všech 17 map a vypsal nepřátele, kteří visí nad hlubokým
+   propadem. Vyšlo 61 skupin.
+2. Podle mapy se vyřadila místa s pevným dnem nebo jinou cestou.
+3. Na zbylá místa se Sonic přenesl ve hře a robot je zkoušel s homingem i bez něj.
+   Před každým pokusem se level načetl znovu, aby nepřátelé nechyběli.
+
