@@ -233,3 +233,20 @@ static void __cdecl OnAir(Player* p) {
     }
 }
 
+static void __cdecl OnSpin(Player* p) {
+    if (!gC.rolling || !Normal(p) || F(p, oState) == stSpipe) { CallEsi(gB->spin, p); return; }
+    int v = F(p, oSpdM), dec = F(p, oSpinDec);
+    int keys = F<uint8_t>(p, oKeys);
+    bool with = (v > 0 && keys & 8) || (v < 0 && keys & 4);
+    bool against = !with && ((v > 0 && keys & 4) || (v < 0 && keys & 8));
+    // The game halves the value when holding forward and doubles it with no input.
+    F(p, oSpinDec) = with ? gC.rollFriction * 2 : against ? gC.rollFriction + gC.rollBrake : gC.rollFriction / 2;
+    CallEsi(gB->spin, p);
+    F(p, oSpinDec) = dec;
+    if (F(p, oNoDecel)) return;                  // the game turned slopes off for this frame
+    v = F(p, oSpdM);
+    bool slopeRight = F<int16_t>(p, oDirZ) > 0;  // positive angle accelerates to the right
+    F(p, oSlope) = (v > 0) == slopeRight ? gC.slopeDown : gC.slopeUp;
+    F(p, oSlopeMax) = max(gC.rollMax, Param(p)[11]);
+}
+
