@@ -183,3 +183,39 @@ static int Down(int v, int d) { return v > 0 ? (v > d ? v - d : 0) : (v < -d ? v
 static bool Normal(Player* p) { int c = F<uint8_t>(p, oChar); return c == 0 || c == 1 || c == 3 || c == 4; }
 static const int32_t* Param(Player* p) { return At<const int32_t*>(gB->params + F<uint8_t>(p, oChar) * 0x68); }
 
+// ------------------------------------------------------------------ movement
+
+static void __cdecl OnWalk(Player* p) {
+    if (!Normal(p)) { CallEsi(gB->walk, p); return; }
+
+    // Replace the slope factor only when it holds the stock value or the one set here.
+    static int applied = -1;
+    int stock = Param(p)[10];                    // spd_slope at +0x28
+    int& slope = F(p, oSlope);
+    if (slope == applied) slope = stock;
+    // Downhill only: the game's running acceleration (0.035) is too low to climb against a stronger slope.
+    int m = F(p, oSpdM), dir = F<int16_t>(p, oDirZ);
+    if (gC.runSlope && slope == stock && ((m > 0 && dir > 0) || (m < 0 && dir < 0)))
+        slope = applied = max(stock, gC.slopeRun);
+
+    if (!gC.inertia) { CallEsi(gB->walk, p); return; }
+
+    bool held = CallEax(gB->keyRight, p) || CallEax(gB->keyLeft, p);
+    int before = F(p, oSpdM), dec = F(p, oSpdDec);
+    int fr = MulDiv(dec, gC.friction, 1024);     // keeps the game's own scaling (Super Sonic, speed shoes)
+    if (!held) F(p, oSpdDec) = fr;
+    CallEsi(gB->walk, p);
+    F(p, oSpdDec) = dec;
+
+    if (!gC.keepSpeed || abs(before) <= F(p, oSpdMax)) return;
+    int after = F(p, oSpdM);
+    if (held) {
+        bool forward = before > 0 ? CallEax(gB->keyRight, p) != 0 : CallEax(gB->keyLeft, p) != 0;
+        if (forward && abs(after) < abs(before)) F(p, oSpdM) = before;
+    } else {
+        bool steep = ((F<uint16_t>(p, oDirZ) + 0x2000) & 0xFF00) > 0x4000;  // the game skips friction here
+        int want = steep || F(p, oNoDecel) ? before : Down(before, fr);
+        if (abs(after) < abs(want)) F(p, oSpdM) = want;
+    }
+}
+
