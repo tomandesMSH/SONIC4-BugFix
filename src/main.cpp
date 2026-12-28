@@ -335,3 +335,10 @@ static bool Pressed(int vk, bool& was) {
     was = d; return hit;
 }
 
+static void Frame(IDirect3DDevice9* d) {
+    DWORD pid = 0; GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+    if (pid == GetCurrentProcessId()) {
+        static bool k1, k2;
+        if (Pressed(gC.keyReload, k1)) { bool o = gC.overlay; LoadConfig(); gC.overlay = o; gReloadTick = GetTickCount(); }
+        if (Pressed(gC.keyOverlay, k2)) gC.overlay = !gC.overlay;
+    }
