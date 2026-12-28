@@ -330,3 +330,8 @@ static const char* StateName(int s) {
     return s >= 0 && s < (int)_countof(n) ? n[s] : "gimmick";
 }
 
+static bool Pressed(int vk, bool& was) {
+    bool d = (GetAsyncKeyState(vk) & 0x8000) != 0, hit = d && !was;
+    was = d; return hit;
+}
+
