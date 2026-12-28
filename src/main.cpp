@@ -178,3 +178,8 @@ static void ActionChange(Player* p, int act) {
             popad }
 }
 
+static int Down(int v, int d) { return v > 0 ? (v > d ? v - d : 0) : (v < -d ? v + d : 0); }
+// Characters 0/1 are Sonic/Super Sonic, 3/4 the same in pinball areas. 2 is the special stage, 5/6 the mine cart.
+static bool Normal(Player* p) { int c = F<uint8_t>(p, oChar); return c == 0 || c == 1 || c == 3 || c == 4; }
+static const int32_t* Param(Player* p) { return At<const int32_t*>(gB->params + F<uint8_t>(p, oChar) * 0x68); }
+
